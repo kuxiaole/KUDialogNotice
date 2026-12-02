@@ -7,9 +7,9 @@ import dev.kuxiaole.kudialognotice.config.ConfigurationLoader;
 import dev.kuxiaole.kudialognotice.config.PluginConfiguration;
 import dev.kuxiaole.kudialognotice.command.KUDialogNoticeCommand;
 import dev.kuxiaole.kudialognotice.flow.NoticeFlowService;
-import dev.kuxiaole.kudialognotice.listener.AuthMeSessionListener;
 import dev.kuxiaole.kudialognotice.listener.DialogClickListener;
 import dev.kuxiaole.kudialognotice.listener.FallbackGuardListener;
+import dev.kuxiaole.kudialognotice.listener.PlayerSessionListener;
 import dev.kuxiaole.kudialognotice.scheduler.SchedulerFacade;
 import dev.kuxiaole.kudialognotice.storage.ChangelogSynchronizer;
 import dev.kuxiaole.kudialognotice.storage.DistributedStateStore;
@@ -65,7 +65,7 @@ public final class KUDialogNoticePlugin extends JavaPlugin {
         NoticePresenter presenter = new NoticePresenter(textRenderer, protocolResolver);
         flowService = new NoticeFlowService(this, presenter);
         getServer().getPluginManager().registerEvents(
-                new AuthMeSessionListener(flowService, protocolResolver), this);
+                new PlayerSessionListener(flowService, protocolResolver), this);
         getServer().getPluginManager().registerEvents(new DialogClickListener(this, flowService), this);
         getServer().getPluginManager().registerEvents(new FallbackGuardListener(flowService), this);
         KUDialogNoticeCommand command = new KUDialogNoticeCommand(this);

@@ -3,7 +3,8 @@
 # MariaDB 是公告正文的权威来源，Redis 只负责发送变更通知。
 server-id: "survival"
 
-# AuthMe LoginEvent 触发后的显示延迟，30 tick = 1.5 秒。
+# 首次世界加载事件后的显示延迟，30 tick 在 20 TPS 时约 1.5 秒。
+# 未收到客户端确认时，服务端的 60 tick 加载超时也会触发该事件。
 display-delay-ticks: 30
 
 storage:

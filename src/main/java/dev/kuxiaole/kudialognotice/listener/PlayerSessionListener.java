@@ -2,30 +2,30 @@ package dev.kuxiaole.kudialognotice.listener;
 
 import dev.kuxiaole.kudialognotice.client.ClientProtocolResolver;
 import dev.kuxiaole.kudialognotice.flow.NoticeFlowService;
-import fr.xephi.authme.events.LoginEvent;
-import fr.xephi.authme.events.LogoutEvent;
+import io.papermc.paper.event.player.PlayerClientLoadedWorldEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-public final class AuthMeSessionListener implements Listener {
+public final class PlayerSessionListener implements Listener {
     private final NoticeFlowService flows;
     private final ClientProtocolResolver protocols;
 
-    public AuthMeSessionListener(NoticeFlowService flows, ClientProtocolResolver protocols) {
+    public PlayerSessionListener(NoticeFlowService flows, ClientProtocolResolver protocols) {
         this.flows = flows;
         this.protocols = protocols;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onAuthMeLogin(LoginEvent event) {
-        flows.onAuthenticated(event.getPlayer());
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        flows.onPlayerJoin(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onAuthMeLogout(LogoutEvent event) {
-        flows.cleanup(event.getPlayer().getUniqueId());
+    public void onClientLoadedWorld(PlayerClientLoadedWorldEvent event) {
+        flows.onClientLoadedWorld(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

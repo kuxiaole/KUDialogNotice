@@ -1,6 +1,6 @@
 # KUDialogNotice
 
-KUDialogNotice 是面向 Lophine/Folia 26.2 的登录公告插件。玩家通过 AuthMe 验证后，插件等待 30 tick（默认 1.5 秒），再按顺序处理服规与当前子服的更新日志。
+KUDialogNotice 是面向 Lophine/Folia 26.2 的进服公告插件。玩家加入子服后，插件等待首次世界加载事件，再延迟 30 tick（20 TPS 时约 1.5 秒），按需显示服规与当前子服的更新日志。每次连接只自动检查一次，重生或在同一子服内换世界不会重新触发。
 
 ## FakePlayerPlus 兼容（1.1.1）
 
@@ -21,7 +21,6 @@ KUDialogNotice 是面向 Lophine/Folia 26.2 的登录公告插件。玩家通过
 
 - Java 25
 - Lophine `26.2-669`（API `26.2.build.669-stable`）或与 `dev.folia:folia-api:26.2.build.4-beta` 二进制兼容的 Folia 26.2 服务端
-- AuthMeReloaded；本项目针对 `5.7.0-FORK` 的 `LoginEvent` 流程开发
 - MariaDB（权威状态库，必须可用）
 - Redis（全网共享读取缓存）
 - Velocity 网络中的各后端必须接收到一致的玩家 UUID，建议使用 Velocity modern forwarding
@@ -45,7 +44,7 @@ JAVA_HOME=/path/to/jdk-25 ./mvnw clean package
 
 构建产物位于 `target/KUDialogNotice-1.1.1.jar`。
 
-1. 将构建产物放入每个 Lophine 子服的 `plugins` 目录，并确保 AuthMe 已安装。
+1. 将构建产物放入每个 Lophine/Folia 子服的 `plugins` 目录。
 2. 首次启动会生成 `plugins/KUDialogNotice/config.yml`、`rules.yml`、`changelog.yml` 和 `messages.yml`。
 3. 停服后配置 MariaDB、Redis 和本服的 `server-id`，再编辑服规与更新日志。
 4. 启动所有子服；插件会自动创建 MariaDB 表。
@@ -180,7 +179,7 @@ KUDialogNotice 的服务端替代方案是把确认复选框放在正文之后�
 
 ## 配置提醒
 
-- `display-delay-ticks: 30` 表示 AuthMe `LoginEvent` 后延迟 1.5 秒。
+- `display-delay-ticks: 30` 表示首次世界加载事件后再等 30 tick。若服务端在 60 tick 内没有收到客户端的加载确认（例如部分旧客户端），则使用服务端的加载超时事件作为计时起点。
 - `storage.redis.key-prefix` 只能包含字母、数字、`.`, `_`, `:` 和 `-`，并应在所有子服保持一致。
 - `rules.yml` 和 `changelog.yml` 的 `body` 是列表；原生 Dialog 将每项作为正文块，书本兜底将每项作为一页。
 - 更新日志仅在玩家当前已读 revision 小于配置 revision 时显示，并且必须点击“已知晓”。

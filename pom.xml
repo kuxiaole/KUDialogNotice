@@ -8,13 +8,12 @@
     <artifactId>kudialognotice</artifactId>
     <version>1.1.1</version>
     <name>KUDialogNotice</name>
-    <description>Folia-safe rules and changelog dialogs shown after AuthMe login</description>
+    <description>Folia-safe rules and changelog dialogs shown after joining</description>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <folia.version>26.2.build.4-beta</folia.version>
-        <authme.version>6.0.0</authme.version>
         <junit.version>6.0.1</junit.version>
     </properties>
 
@@ -22,10 +21,6 @@
         <repository>
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
-        </repository>
-        <repository>
-            <id>codemc</id>
-            <url>https://repo.codemc.io/repository/maven-public/</url>
         </repository>
         <repository>
             <id>viaversion</id>
@@ -38,12 +33,6 @@
             <groupId>dev.folia</groupId>
             <artifactId>folia-api</artifactId>
             <version>${folia.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>fr.xephi</groupId>
-            <artifactId>authme-core</artifactId>
-            <version>${authme.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

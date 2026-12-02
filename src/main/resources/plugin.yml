@@ -1,11 +1,10 @@
 name: KUDialogNotice
 version: '${project.version}'
 main: dev.kuxiaole.kudialognotice.KUDialogNoticePlugin
-description: AuthMe 登录后的跨服服规与更新日志 Dialog
+description: 进服后的跨服服规与更新日志 Dialog
 api-version: '26.2'
 folia-supported: true
 authors: [kuxiaole]
-depend: [AuthMe]
 softdepend: [ViaVersion, FakePlayerPlus]
 commands:
   kudialognotice:

@@ -1,5 +1,7 @@
 # FakePlayerPlus 假人协议拦截修复
 
+> 本文记录旧版修复的复现过程。当前版本的公告由进服后的首次世界加载事件触发，不再接入 AuthMe。
+
 日期：2026-11-20（Asia/Shanghai）。交付版本：KUDialogNotice 1.1.1。
 
 ## 根因与修改

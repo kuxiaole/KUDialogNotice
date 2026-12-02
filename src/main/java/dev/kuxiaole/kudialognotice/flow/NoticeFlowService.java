@@ -11,6 +11,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,6 +22,7 @@ public final class NoticeFlowService {
     private final KUDialogNoticePlugin plugin;
     private final NoticePresenter presenter;
     private final FakePlayerPlusSupport fakePlayers;
+    private final Set<UUID> awaitingInitialWorld = ConcurrentHashMap.newKeySet();
     private final ConcurrentHashMap<UUID, NoticeSession> sessions = new ConcurrentHashMap<>();
     private final AtomicBoolean shuttingDown = new AtomicBoolean();
 
@@ -30,8 +32,15 @@ public final class NoticeFlowService {
         this.fakePlayers = new FakePlayerPlusSupport(plugin);
     }
 
-    public void onAuthenticated(Player player) {
-        if (shuttingDown.get()) {
+    public void onPlayerJoin(Player player) {
+        if (!shuttingDown.get()) {
+            awaitingInitialWorld.add(player.getUniqueId());
+        }
+    }
+
+    public void onClientLoadedWorld(Player player) {
+        // The same event also fires on respawn; consume only the load after a join.
+        if (shuttingDown.get() || !awaitingInitialWorld.remove(player.getUniqueId()) || !player.isConnected()) {
             return;
         }
         if (fakePlayers.isFakePlayer(player)) {
@@ -68,7 +77,7 @@ public final class NoticeFlowService {
 
         stateFuture.thenCombine(delayFuture, (state, ignored) -> state)
                 .whenComplete((state, throwable) -> {
-                    if (shuttingDown.get()) {
+                    if (shuttingDown.get() || !isCurrent(session)) {
                         return;
                     }
                     plugin.scheduler().runAtEntity(
@@ -133,6 +142,7 @@ public final class NoticeFlowService {
     }
 
     public void cleanup(UUID uniqueId) {
+        awaitingInitialWorld.remove(uniqueId);
         sessions.remove(uniqueId);
     }
 
@@ -171,6 +181,7 @@ public final class NoticeFlowService {
 
     public void shutdown() {
         shuttingDown.set(true);
+        awaitingInitialWorld.clear();
         sessions.clear();
     }
 
